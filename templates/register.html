@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card card">
+    <div class="auth-head">
+      <div class="auth-logo">
+        <img src="/static/css/Logo.png" alt="Logo" style="width: 130px; height: 130px;">
+      </div>
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-sub">Join the e-learning platform</p>
+    </div>
+    
+    <form method="post" style="margin-top: 24px">
+      <div style="margin-bottom: 16px">
+        <label for="name" style="display:block; margin-bottom:6px; font-weight:600">Full Name</label>
+        <input id="name" name="name" type="text" required placeholder="John Doe" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:var(--radius); font-size:1rem">
+      </div>
+      
+      <div style="margin-bottom: 16px">
+        <label for="email" style="display:block; margin-bottom:6px; font-weight:600">Email Address</label>
+        <input id="email" name="email" type="email" required placeholder="john@example.com" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:var(--radius); font-size:1rem">
+      </div>
+      
+      <div style="margin-bottom: 16px">
+        <label for="password" style="display:block; margin-bottom:6px; font-weight:600">Password</label>
+        <div class="input-group">
+          <input id="password" name="password" type="password" required placeholder="••••••••" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:var(--radius); font-size:1rem; margin-bottom: 0;">
+          <button type="button" class="toggle-password-button" data-target="password">
+            👁️ <span class="visually-hidden">Show password</span>
+          </button>
+        </div>
+      </div>
+      
+      <div style="margin-bottom: 24px">
+        <label for="role" style="display:block; margin-bottom:6px; font-weight:600">I am a:</label>
+        <select name="role" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:var(--radius); font-size:1rem; background:#fff">
+          <option value="student">👨‍🎓 Student</option>
+          <option value="teacher">👨‍🏫 Teacher</option>
+          <option value="admin">👨‍💼 Administrator</option>
+        </select>
+      </div>
+      
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:12px; font-size:1rem; margin-bottom:12px">✓ Create Account</button>
+      
+      <div style="text-align:center">
+        <p class="small">Already have an account? <a href="/login" style="color:var(--accent); text-decoration:none; font-weight:600">Sign in →</a></p>
+      </div>
+    </form>
+    
+    <hr style="margin:16px 0; border:none; border-top:1px solid var(--border)">
+    <p class="small" style="text-align:center; color:var(--muted)">By registering, you agree to our school policies</p>
+  </div>
+</div>
+{% endblock %}

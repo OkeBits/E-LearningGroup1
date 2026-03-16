@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E-Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <nav class="nav">
+      <a href="/" class="brand">E-Learning</a>
+      {% if current_user %}
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+      {% endif %}
+    </nav>
+    <main class="container">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <ul class="flashes">
+            {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <script>
+      function createEmojiBackground() {
+        var emojis = ['🏫','🎓','📚','📝','✏️','🧑‍🏫','🎒','🧠','🔬','💡'];
+        var bg = document.createElement('div');
+        bg.id = 'emoji-background';
+        for (var i = 0; i < 35; i++) {
+          var span = document.createElement('span');
+          span.textContent = emojis[i % emojis.length];
+          bg.appendChild(span);
+        }
+        document.body.insertBefore(bg, document.body.firstChild);
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        createEmojiBackground();
+        document.querySelectorAll('.toggle-password-button').forEach(function(btn) {
+          btn.addEventListener('click', function(event) {
+            var targetId = btn.getAttribute('data-target');
+            var input = document.getElementById(targetId);
+            if (!input) return;
+            var isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+            btn.innerHTML = isPassword ? '🙈 <span class="visually-hidden">Hide password</span>' : '👁️ <span class="visually-hidden">Show password</span>';
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
